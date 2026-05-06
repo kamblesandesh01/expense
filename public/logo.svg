@@ -1,0 +1,38 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ExpenseSpy">
+  <defs>
+    <linearGradient id="mintGlow" x1="32" y1="24" x2="224" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00E676" stop-opacity="1"/>
+      <stop offset="1" stop-color="#FFC107" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feColorMatrix in="blur" type="matrix"
+        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 .55 0" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="22" y="22" width="212" height="212" rx="56" fill="#1E1E1E"/>
+  <rect x="22" y="22" width="212" height="212" rx="56" stroke="#2A2A2A" stroke-width="2"/>
+
+  <path
+    d="M86 92c0-18 14-32 32-32h44c14 0 26 9 30 22"
+    stroke="url(#mintGlow)" stroke-width="14" stroke-linecap="round" filter="url(#softGlow)"
+  />
+  <path
+    d="M170 164c0 18-14 32-32 32H94c-14 0-26-9-30-22"
+    stroke="url(#mintGlow)" stroke-width="14" stroke-linecap="round" filter="url(#softGlow)"
+  />
+
+  <path
+    d="M152 100c-6-8-16-13-28-13-18 0-32 11-32 24 0 12 12 18 28 22 19 4 36 9 36 26 0 14-15 25-34 25-14 0-26-6-33-15"
+    stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"
+  />
+</svg>
+

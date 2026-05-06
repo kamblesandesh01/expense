@@ -1,0 +1,362 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Modern Fintech Color Palette
+   * Primary: Blue gradient (trust, tech)
+   * Accent: Emerald (prosperity, growth)
+   * Secondary: Warm accent (action, energy)
+   */
+  :root {
+    /* Light mode - Clean and bright */
+    --background: 250 50% 97%;
+    --foreground: 224 71% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+
+    /* Modern vibrant blue primary */
+    --primary: 217 91% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 39 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 13% 91%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Emerald green for prosperity/finance */
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217 91% 55%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar with gradient-ready dark base */
+    --sidebar-background: 224 71% 4%;
+    --sidebar-foreground: 220 13% 91%;
+    --sidebar-primary: 217 91% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 160 84% 39%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 13% 20%;
+    --sidebar-ring: 217 91% 55%;
+  }
+
+  .dark {
+    /* ExpenseSpy Dark Theme Palette (Fintech SaaS) */
+    /* Surface (Primary Background): #121212 */
+    --background: 0 0% 7%;
+    /* Text Primary: #FFFFFF */
+    --foreground: 0 0% 100%;
+
+    /* Surface (Secondary / Cards / Sidebar): #1E1E1E */
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Primary / Success / CTA: #00E676 */
+    --primary: 151 100% 45%;
+    --primary-foreground: 0 0% 7%;
+
+    /* Insight / Premium Accent: #FFC107 */
+    --secondary: 45 100% 52%;
+    --secondary-foreground: 0 0% 7%;
+
+    /* Text Secondary: #B0B0B0 */
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 69%;
+
+    /* Use accent as premium highlight (still green-forward UI via primary) */
+    --accent: 45 100% 52%;
+    --accent-foreground: 0 0% 7%;
+
+    /* Danger / Error: #FF5252 */
+    --destructive: 0 100% 66%;
+    --destructive-foreground: 0 0% 7%;
+
+    /* Border / Divider: #2A2A2A */
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 151 100% 45%;
+
+    --sidebar-background: 0 0% 12%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 151 100% 45%;
+    --sidebar-primary-foreground: 0 0% 7%;
+    --sidebar-accent: 0 0% 16%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 16%;
+    --sidebar-ring: 151 100% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+    font-family: "Fira Code", monospace;
+  }
+
+  /* Enhanced typography */
+  h1 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight;
+  }
+
+  h2 {
+    @apply text-2xl md:text-3xl font-bold tracking-tight;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl font-semibold;
+  }
+
+  h4 {
+    @apply text-lg md:text-xl font-semibold;
+  }
+
+  /* Smooth transitions */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    @apply transition-all duration-200;
+  }
+
+  /* Enhanced focus states */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+  }
+
+  .dark button:focus-visible,
+  .dark a:focus-visible,
+  .dark input:focus-visible,
+  .dark select:focus-visible,
+  .dark textarea:focus-visible {
+    @apply ring-offset-background;
+  }
+}
+
+/* Custom components */
+@layer components {
+  /* Gradient backgrounds */
+  .bg-gradient-primary {
+    @apply bg-gradient-to-r from-primary via-blue-400 to-cyan-400;
+  }
+
+  .bg-gradient-accent {
+    @apply bg-gradient-to-r from-accent via-emerald-400 to-teal-400;
+  }
+
+  .bg-gradient-warm {
+    @apply bg-gradient-to-r from-orange-400 via-red-400 to-pink-400;
+  }
+
+  /* Smooth cards with enhanced shadows */
+  .card-smooth {
+    @apply rounded-lg border border-border bg-card shadow-sm hover:shadow-md transition-shadow duration-300;
+  }
+
+  .card-elevated {
+    @apply rounded-lg border border-border bg-card shadow-md hover:shadow-lg transition-shadow duration-300;
+  }
+
+  /* Glass morphism effect */
+  .glass-effect {
+    @apply backdrop-blur-md bg-white/10 border border-white/20 rounded-lg;
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-semibold transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 rounded-lg bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold transition-all duration-200;
+  }
+
+  .btn-outline {
+    @apply px-4 py-2 rounded-lg border border-border hover:bg-muted transition-colors duration-200;
+  }
+
+  /* Badge variants */
+  .badge-primary {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm;
+  }
+
+  .badge-accent {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent font-medium text-sm;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 text-green-600 font-medium text-sm;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-600 font-medium text-sm;
+  }
+
+  .badge-error {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full bg-destructive/10 text-destructive font-medium text-sm;
+  }
+
+  /* Input enhancements */
+  .input-enhanced {
+    @apply w-full px-4 py-2.5 rounded-lg border border-border bg-background text-foreground placeholder-muted-foreground transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary hover:border-primary/50;
+  }
+
+  /* Container for better mobile responsiveness */
+  .container-responsive {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Responsive grid */
+  .grid-responsive {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4;
+  }
+
+  /* Smooth gradients for text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-blue-400 to-cyan-400 bg-clip-text text-transparent;
+  }
+
+  /* Skeleton loading animation */
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  .skeleton {
+    @apply h-4 rounded-lg bg-muted animate-pulse;
+  }
+
+  /* Smooth scroll behavior for lists */
+  .scroll-smooth-mobile {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Mobile-first responsive utilities */
+@media (max-width: 640px) {
+  body {
+    @apply text-sm;
+  }
+
+  h1 {
+    @apply text-2xl;
+  }
+
+  h2 {
+    @apply text-xl;
+  }
+
+  h3 {
+    @apply text-lg;
+  }
+
+  /* Larger tap targets on mobile */
+  button,
+  a,
+  input,
+  select {
+    @apply min-h-[44px];
+  }
+
+  /* Better spacing on mobile */
+  .container-responsive {
+    @apply px-3;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 641px) and (max-width: 1024px) {
+  h1 {
+    @apply text-3xl;
+  }
+
+  h2 {
+    @apply text-2xl;
+  }
+}
+
+/* Dark mode smooth transitions */
+@media (prefers-color-scheme: dark) {
+  body {
+    color-scheme: dark;
+  }
+
+  .light {
+    color-scheme: light;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  body {
+    @apply bg-white text-black;
+  }
+
+  button,
+  a {
+    @apply no-underline;
+  }
+}
